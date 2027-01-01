@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myshasta Shift Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="theme-color" content="#2563eb">
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- TOP HEADER & LOGOUT                        -->
+  <!-- Displays app title, signed-in user status, -->
+  <!-- and sign-out button once authenticated.    -->
+  <!-- ========================================== -->
+  <header>
+    <h1>Myshasta Shift Tracker</h1>
+    <p id="userGreeting">Not signed in</p>
+    <button id="logoutBtn" type="button" hidden>Log Out</button>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- SECTION 1: LOGIN SCREEN                    -->
+  <!-- Handles crew email/password authentication -->
+  <!-- via Supabase before revealing app tools.   -->
+  <!-- ========================================== -->
+  <section id="loginSection">
+    <h2>Sign In</h2>
+
+    <label for="emailInput">Email:</label>
+    <input type="email" id="emailInput" placeholder="crew@example.com">
+
+    <label for="passwordInput">Password:</label>
+    <input type="password" id="passwordInput" placeholder="Enter password">
+
+    <button id="loginBtn" type="button">Sign In</button>
+    <p id="loginError"></p>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECTION 2: WORKER SHIFT CONTROLS           -->
+  <!-- Shows only Start Shift when Off Shift;     -->
+  <!-- reveals job selectors and shift action     -->
+  <!-- buttons once the user clocks On Shift.     -->
+  <!-- ========================================== -->
+  <section id="workerSection" hidden>
+    <p id="statusText">Status: Off Shift</p>
+    <p id="syncStatus">Sync: All saved</p>
+
+    <!-- Shown ONLY when Off Shift -->
+    <button id="startShiftBtn" type="button">Start Shift</button>
+
+    <!-- Hidden until On Shift -->
+    <div id="activeShiftControls" hidden>
+      <!-- Location Dropdown: selects current job site -->
+      <label for="locationSelect">Work Location:</label>
+      <select id="locationSelect">
+        <option value="">-- Select Location --</option>
+      </select>
+
+      <!-- Task Dropdown: selects current work activity -->
+      <label for="taskSelect">Task:</label>
+      <select id="taskSelect">
+        <option value="">-- Select Task --</option>
+      </select>
+
+      <!-- Equipment Dropdown: selects machinery/vehicle in use -->
+      <label for="equipmentSelect">Equipment:</label>
+      <select id="equipmentSelect">
+        <option value="">-- Select Equipment --</option>
+      </select>
+
+      <!-- Closing Comment Box: logs notes before switching or ending -->
+      <label for="noteInput">Comment (for task/site you are now or just leaving):</label>
+      <input type="text" id="noteInput" placeholder="Optional note before switching or ending...">
+
+      <!-- Active Shift Action Buttons: switches status, breaks, travel, or clocks out -->
+     <div id="buttonGroup">
+  <button id="updateStatusBtn" type="button">Update Status</button>
+
+  <div class="secondary-buttons">
+    <button id="breakBtn" type="button">Start Break</button>
+    <button id="travelBtn" type="button">Start Travel</button>
+  </div>
+
+  <button id="endShiftBtn" type="button">End Shift</button>
+</div>
+
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECTION 3: ADMIN PANEL (is_admin = true)   -->
+  <!-- Visible only to admins to view crew logs,  -->
+  <!-- export CSVs, and manage dropdown lists.    -->
+  <!-- ========================================== -->
+  <section id="adminSection" hidden>
+    <hr>
+    <h2>Admin Dashboard</h2>
+
+    <!-- Admin Navigation Tabs -->
+    <div id="adminTabs">
+      <button id="tabLogsBtn" type="button">Crew Logs</button>
+      <button id="tabListsBtn" type="button">Manage Lists</button>
+    </div>
+
+    <!-- Tab A: View All Crew Logs & Export CSV -->
+    <div id="adminLogsPanel">
+      <button id="exportCsvBtn" type="button">Export All Logs (CSV)</button>
+      <div id="crewLogsContainer">
+        <p>No logs loaded yet.</p>
+      </div>
+    </div>
+
+    <!-- Tab B: Add / Toggle Locations, Tasks, Equipment -->
+    <div id="adminListsPanel" hidden>
+      <h3>Add New List Item</h3>
+      <label for="listCategorySelect">Category:</label>
+      <select id="listCategorySelect">
+        <option value="locations">Work Location</option>
+        <option value="tasks">Task</option>
+        <option value="equipment">Equipment</option>
+      </select>
+
+      <label for="newItemInput">Name:</label>
+      <input type="text" id="newItemInput" placeholder="e.g., North Yard">
+      <button id="addItemBtn" type="button">Add Item</button>
+
+      <!-- Existing items will render here with Active/Inactive toggles -->
+      <div id="manageListsContainer"></div>
+    </div>
+  </section>
+
+  <!-- Supabase JS CDN Script (connects the pp to Supabase) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- custom JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
